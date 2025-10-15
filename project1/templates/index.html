@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+{% load static %}
+
+<!-- Carousel -->
+<div id="carouselExampleDark" class="carousel carousel-dark slide carousel-fade" data-bs-ride="carousel" data-bs-interval="5000">
+    <div class="carousel-indicators">
+        <button type="button" data-bs-target="#carouselExampleDark" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+        <button type="button" data-bs-target="#carouselExampleDark" data-bs-slide-to="1" aria-label="Slide 2"></button>
+        <button type="button" data-bs-target="#carouselExampleDark" data-bs-slide-to="2" aria-label="Slide 3"></button>
+    </div>
+    
+    <div class="carousel-inner">
+        <!-- Slide 1 -->
+        <div class="carousel-item active">
+            <img src="{% static '/images/car1.jpg'%}" class="d-block w-100" alt="Slide 1">
+            <div class="carousel-caption d-none d-md-block animate__animated animate__fadeIn">
+                <h3 class="slide-title animate__animated animate__fadeInDown">Welcome to City Hospital</h3>
+                <p class="slide-text animate__animated animate__fadeInUp">We care for your health with excellence</p>
+            </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="carousel-item">
+            <img src="{% static '/images/car2.jpg'%}" class="d-block w-100" alt="Slide 2">
+            <div class="carousel-caption d-none d-md-block animate__animated animate__fadeIn">
+                <h3 class="slide-title animate__animated animate__fadeInDown">Expert Doctors</h3>
+                <p class="slide-text animate__animated animate__fadeInUp">Qualified and experienced specialists</p>
+            </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="carousel-item">
+            <img src="{% static '/images/car3.jpg'%}" class="d-block w-100" alt="Slide 3">
+            <div class="carousel-caption d-none d-md-block animate__animated animate__fadeIn">
+                <h3 class="slide-title animate__animated animate__fadeInDown">Advanced Facilities</h3>
+                <p class="slide-text animate__animated animate__fadeInUp">Modern equipment for accurate diagnosis</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Controls -->
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleDark" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleDark" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+    </button>
+</div>
+
+<!-- Animate.css -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+<!-- Custom Styles -->
+<style>
+/* Carousel text styles */
+.carousel-caption {
+    bottom: 20%;
+}
+
+.slide-title {
+    font-size: 3rem;
+    font-weight: 800;
+    color: #ffc107; /* golden/yellow text for visibility */
+    text-shadow: 3px 3px 15px rgba(0,0,0,0.7);
+}
+
+.slide-text {
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: #ffffff;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.7);
+}
+
+/* Image zoom effect */
+.carousel-item img {
+    filter: brightness(65%);
+    transition: transform 1.2s ease, filter 0.8s ease;
+}
+
+.carousel-item:hover img {
+    transform: scale(1.05);
+    filter: brightness(75%);
+}
+
+/* Fade-in text animation delay */
+.carousel-caption h3 {
+    animation-delay: 0.5s;
+}
+
+.carousel-caption p {
+    animation-delay: 1s;
+}
+</style>
+
+{% endblock %}
